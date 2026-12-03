@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080,height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/TextPlugin.min.js"></script>
+    <style>
+      :root {
+        --ground: #0b1220;
+        --ink: #e8eefc;
+        --accent: #38bdf8;
+        --font-display: 'Inter', system-ui, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0; width: 1080px; height: 1920px; overflow: hidden;
+        background: var(--ground); font-family: var(--font-display);
+      }
+      #root { width: 100%; height: 100%; position: relative; }
+      .clip { position: absolute; width: 100%; height: 100%; overflow: hidden; }
+
+      /* Safe zone: inset 300px top/bottom, 140px left/right */
+      #patente {
+        font-size: 48px; color: var(--ink); background: #1e3a5f; padding: 8px 20px; border-radius: 10px;
+        font-weight: 900; letter-spacing: 0.02em; left: 140px; right: 140px; top: 600px; white-space: nowrap;
+        text-align: center;
+      }
+      #km-bar {
+        font-size: 36px; color: #7dd3fc; font-weight: 900; left: 140px; right: 140px; top: 700px; white-space: nowrap;
+        text-align: center;
+      }
+      #alert-card {
+        border: 4px solid #ef4444; border-radius: 12px; background: #1e2d47; color: #f87171;
+        padding: 24px; text-align: center; font-weight: 800; white-space: normal;
+        left: 140px; right: 140px; top: 800px; line-height: 1.3; font-size: 28px;
+      }
+      #modal { position: absolute; inset: 0; background: rgba(0,0,0,0.5); opacity: 0; font-size: 28px; color: var(--ink); display: flex; align-items: center; justify-content: center; }
+      #toast {
+        position: absolute; top: 1100px; left: 140px; right: 140px;
+        background: #4ade80; color: #0b1220; padding: 16px 32px; border-radius: 10px; white-space: normal;
+        font-size: 28px; font-weight: 600; text-align: center; line-height: 1.3;
+      }
+      #logo {
+        position: absolute; top: 760px; left: 140px; right: 140px;
+        text-align: center; white-space: normal;
+      }
+      #logo img {
+        width: 280px; height: auto; border-radius: 20px;
+      }
+      #logo .tagline {
+        margin-top: 24px; font-size: 28px; color: var(--accent); font-weight: 600; line-height: 1.3;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="mi-service" data-start="0" data-duration="20" data-width="1080" data-height="1920">
+      <div id="patente" class="clip" data-start="0" data-duration="5"></div>
+      <div id="km-bar" class="clip" data-start="0" data-duration="5"></div>
+      <div id="alert-card" class="clip" data-start="5.5" data-duration="5"></div>
+      <div id="modal" class="clip" data-start="6.5" data-duration="3"></div>
+      <div id="toast" class="clip" data-start="10.5" data-duration="8"></div>
+      <div id="logo" class="clip" data-start="17.5" data-duration="2.5"></div>
+    </div>
+    <script>
+      gsap.registerPlugin(gsap, TextPlugin);
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["mi-service"] = tl;
+      tl.seek(0);
+
+      // Frame 0: Patente ya visible (no empty first frame)
+      tl.set("#patente", { text: "AA 123 CD" }, 0);
+      tl.set("#km-bar", { text: "124.587 km" }, 0);
+      tl.from("#patente", { opacity: 0, x: -100, duration: 1.0, ease: "power4.out" }, 0);
+
+      // Scene 1: KM Bar counts up (0.5-3s)
+      tl.to("#km-bar", { text: "42 km/día", duration: 0.8, ease: "power2.out" }, 2.0);
+      tl.to("#patente", { opacity: 0, x: 100, duration: 0.5, ease: "power2.in" }, 3.5);
+
+      // Scene 2: Alerta Crítica (5.5-11s) - FIX: font-size 28px, hold 4.5s
+      tl.fromTo("#alert-card", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 5.5);
+      tl.to("#alert-card", { text: "Freno delantero\n¡Vencido! 0 km restantes", duration: 0.5 }, 5.8);
+      tl.to("#alert-card", { scale: 1.04, duration: 0.2, yoyo: true, repeat: 1 }, 5.8);
+      tl.to("#modal", { opacity: 1, duration: 0.3 }, 6.5);
+      tl.to("#modal", { text: "Cambiar Freno delantero", duration: 0.5 }, 7.0);
+      tl.to("#modal", { opacity: 0, duration: 0.3 }, 9.0);
+      // FIX: alargar hold a 10.3s (era 9.5s) → 4.5s visible
+      tl.to("#alert-card", { y: 30, opacity: 0, duration: 0.5, ease: "power2.in" }, 10.3);
+
+      // Scene 3: Registrar Service - continuous (10.5-18s)
+      tl.fromTo("#toast", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 10.5);
+      tl.to("#toast", { text: "✓ Frenos registrados", duration: 0.4 }, 10.8);
+      tl.to("#toast", { text: "✓ Próximo: 12/03/2027\n(según 42 km/día)", duration: 0.4 }, 12.2);
+      tl.to("#toast", { text: "✓ Foto guardada", duration: 0.4 }, 13.8);
+      tl.to("#toast", { text: "✓ Service guardado", duration: 0.4 }, 15.2);
+      tl.to("#toast", { opacity: 0, y: -20, duration: 0.5, ease: "power2.in" }, 17.0);
+
+      // Scene 4: Outro / Logo (17.5-20s) - visible ≥2s
+      tl.fromTo("#logo", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 17.5);
+      tl.to("#logo", { innerHTML: '<img src="assets/images/logo.png" alt="MiService"><div class="tagline">Tu vehículo merece continuidad</div>', duration: 0.3 }, 17.5);
+      tl.to("#logo", { opacity: 0, duration: 0.5, ease: "power2.in" }, 19.5);
+    </script>
+    <audio id="music" src="assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3" loop data-start="0" data-volume="0.18"></audio>
+  </body>
+</html>

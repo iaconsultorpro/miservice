@@ -1,0 +1,89 @@
+# MiService — Share Copy (TikTok / Reels / Shorts / LinkedIn)
+
+## Hook (primeros 2s)
+**Visual:** Patente del auto + kilometraje real
+**Audio:** Beat upbeat entra suave (0.18 vol)
+**Texto en pantalla:** "AA 123 CD — 124.587 km → 42 km/día"
+
+---
+
+## Problem Agitation (5.5-11s)
+**Visual:** Alerta roja full-screen: "Freno delantero ¡Vencido! 0 km restantes"
+**Overlay modal:** "Cambiar Freno delantero" — micro-interacción Apple-style
+**Copy:** "¿Cuántos km haces antes de que el freno diga basta?"
+
+---
+
+## Solution Demo (10.5-18s)
+**Visual:** Toast verde bajando suavemente — pasos reales de la app
+1. "✓ Frenos registrados"
+2. "✓ Próximo: 12/03/2027 (según 42 km/día)"
+3. "✓ Foto guardada"
+4. "✓ Service guardado"
+
+**Voz off sugerida:** "Registras, la app calcula, te avisa. Cero papel, cero olvidos."
+
+---
+
+## Outro / Brand (17.5-20s)
+**Visual:** Logo MiService centrado, fade in limpio
+**Texto:** "🔧 MiService — Tu vehículo merece continuidad"
+**CTA silencioso:** QR o handle @miservice.app (opcional overlay en post)
+
+---
+
+## Caption Templates
+
+### TikTok / Reels / Shorts (≤150 chars)
+> Tu freno no avisa... hasta que es tarde. 🛑
+> MiService calcula tu próximo service por km reales y te notifica ANTES.
+> Cero papel. Cero olvidos. 🔧
+> 
+> #MiService #AutoCare #MantenimientoPredictivo #AppDeCoche #Frenos #ServiceRecordatorio
+
+### LinkedIn (professional, 300-500 chars)
+> La mayoría de conductores cambia frenos por tiempo, no por desgaste real.
+> 
+> MiService usa tu kilometraje diario (42 km/día en este caso) para predecir el service exacto:
+> ✅ Alerta antes de llegar a 0 km
+> ✅ Próxima fecha calculada automáticamente
+> ✅ Foto + registro en un tap
+> ✅ Historial completo del vehículo
+> 
+> De "me acuerdo cuando toque" a "la app me avisa".
+> 
+> #AutoTech #FleetManagement #PredictiveMaintenance #MiService #SaaS #Automotive
+
+### Twitter / X (thread starter)
+> 1/ Tu freno delantero vencido. 0 km restantes. 😰
+> 
+> 2/ MiService detecta: 42 km/día → próximo service 12/03/2027
+> 
+> 3/ Registras, sacas foto, guardas. Listo. 📸✅
+> 
+> 4/ La app te avisa ANTES. No después.
+> 
+> Demo real en 20s 👇
+> #AutoTech #MiService
+
+---
+
+## Hashtag Bank (copiar según plataforma)
+**Core:** #MiService #AutoCare #MantenimientoPredictivo #ServiceRecordatorio
+**Vertical:** #AppDeCoche #Frenos #Kilometraje #HistorialVehicular
+**TikTok/Reels:** #CarHacks #AutoTips #ConducirSeguro #MantenimientoAuto
+**LinkedIn:** #AutoTech #FleetManagement #PredictiveMaintenance #SaaS #AutomotiveInnovation
+
+---
+
+## Music Credit (required for TikTok/Reels)
+> "Happy Beats — Business Moves Vol.1" by Ende. (via Epidemic Sound / royalty-free)
+
+---
+
+## Asset Checklist
+- [x] brag.mp4 (1080x1920, 20s, H.264/AAC, 928 KB)
+- [x] poster.png (frame 0, 1080x1920)
+- [x] composition/index.html (fuente editable)
+- [x] composition-brief.md
+- [x] brag-plan.md

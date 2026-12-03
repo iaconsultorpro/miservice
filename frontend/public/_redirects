@@ -1,0 +1,16 @@
+# Cloudflare Pages redirects for MiService
+
+# Custom short domain redirects (configure in Cloudflare dashboard)
+# These are examples - actual custom domain is configured in Cloudflare Pages settings
+
+# Ensure trailing slash consistency (optional - Cloudflare handles this)
+/*  /*/  301
+
+# API routes go to backend worker (handled by Workers, not Pages)
+/api/*  https://miservice-backend.iaconsultorpro.workers.dev/api/:splat  301
+
+# Legacy paths if any
+/app/*  /:splat  301
+
+# SPA fallback - Cloudflare Pages handles this automatically for single-page apps
+# Do not add explicit /* /index.html 200 as it causes infinite redirect loops

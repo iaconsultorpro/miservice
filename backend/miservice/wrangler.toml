@@ -1,0 +1,27 @@
+name = "miservice-backend"
+main = "src/index.ts"
+compatibility_date = "2026-11-10"
+
+[vars]
+ADMIN_EMAIL = "iaconsultorpro@gmail.com"
+WALLET_ALIAS = "onedigital.dolarapp"
+ALLOWED_ORIGINS = "https://miservice.iaconsultorpro.workers.dev,http://localhost:5173,http://localhost:4173,http://127.0.0.1:5173"
+# ADMIN_PASSWORD debe configurarse como secreto: wrangler secret put ADMIN_PASSWORD
+# ADMIN_SESSION_SECRET (firma de tokens de admin): wrangler secret put ADMIN_SESSION_SECRET
+# AUTH_SESSION_SECRET (firma de tokens de usuario): wrangler secret put AUTH_SESSION_SECRET
+# VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY / VAPID_SUBJECT: secretos para Web Push.
+# ALLOWED_ORIGINS: dominios del frontend separados por coma. Si se omite, se refleja el origen.
+# No poner contrasenas en archivos de configuracion versionados.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "miservice-db"
+database_id = "38dad4d4-10ba-48b4-bb9f-5ca92bf52a7c"
+
+# Aviso diario de vencimientos (11:00 UTC = 08:00 Argentina)
+[triggers]
+crons = ["0 11 * * *"]
+
+# Configuracion de seguridad
+# [observability]
+# enabled = true
